@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <title>AI Script Studio | Crazy Bot AI Affiliate Studio</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    main{display:block;width:min(1040px,calc(100% - 28px));margin:0 auto;padding:30px 0 60px}
+    .studio-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#182233f2,#101620f5);padding:clamp(20px,4vw,34px);box-shadow:0 25px 80px #0007}
+    .studio-card h1{font:700 clamp(27px,5vw,38px)/1.15 var(--display);margin:12px 0}
+    .intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:720px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:22px}
+    .field{margin:12px 0}.field.full{grid-column:1/-1}
+    .field label{display:block;font-size:11px;color:#c4d0e2;margin-bottom:8px;font-weight:600}
+    .field input,.field textarea,.field select{width:100%;border-radius:9px;border:1px solid #34435b;background:#0c131e;color:white;padding:12px;font:13px var(--font);outline:none}
+    .field input,.field select{height:46px}.field textarea{min-height:90px;resize:vertical}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:#5d9aff;box-shadow:0 0 0 3px #4b8cff22}
+    .field small{display:block;color:#8191a9;font-size:10px;margin-top:6px;line-height:1.5}
+    .generate{width:100%;height:49px;border:0;border-radius:9px;background:linear-gradient(110deg,#3989ff,#5264ed);color:white;font:700 13px var(--font);cursor:pointer;margin-top:10px}
+    .generate:disabled{opacity:.6;cursor:wait}
+    .result{display:none;margin-top:24px;border:1px solid #3a5c8b;background:#0c1421;border-radius:12px;padding:18px}
+    .result.show{display:block}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .result-head strong{font:600 15px var(--display)}
+    .copy{border:1px solid #42618a;background:#17263b;color:#b9d4ff;border-radius:7px;padding:8px 12px;font:600 11px var(--font);cursor:pointer}
+    #output{white-space:pre-wrap;color:#e8eef9;font:13px/1.8 var(--font);overflow-wrap:anywhere}
+    .notice{font-size:10px;color:#8292aa;line-height:1.6;margin-top:15px}
+    .status{font-size:11px;margin-top:12px;color:#9fb4d2;min-height:18px}
+    @media(max-width:650px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{width:calc(100% - 28px)}}
+  </style>
+  <script src="config.js"></script>
+  <script type="module" src="script-studio.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">CB</span><span><strong>CRAZY BOT</strong><small>AI AFFILIATE STUDIO</small></span></a>
+    <a class="back-link" href="dashboard.html">← Workspace</a>
+  </header>
+  <main>
+    <section class="studio-card">
+      <div class="eyebrow">BOT 02 · CONTENT CREATION</div>
+      <h1>AI Script Studio</h1>
+      <p class="intro">Generate TikTok affiliate hooks, voice-over scripts, captions, and hashtags from your product details. Be honest: the bot will not invent product features, test results, or personal experiences.</p>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <form id="scriptForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="productName">Product name *</label>
+            <input id="productName" maxlength="120" required placeholder="e.g. Enzo Scents Ultra Male">
+          </div>
+          <div class="field">
+            <label for="audience">Target audience</label>
+            <input id="audience" maxlength="120" placeholder="e.g. Men looking for an everyday scent">
+          </div>
+          <div class="field full">
+            <label for="productDetails">Product details / verified features *</label>
+            <textarea id="productDetails" maxlength="1600" required placeholder="List only details you know are true: scent notes, size, materials, price range, what is included, etc."></textarea>
+            <small>Do not include private customer information. More accurate details produce better scripts.</small>
+          </div>
+          <div class="field">
+            <label for="language">Output language</label>
+            <select id="language"><option value="Tagalog">Tagalog / Filipino</option><option value="Cebuano">Cebuano / Bisaya</option><option value="English">English</option><option value="Taglish">Taglish</option></select>
+          </div>
+          <div class="field">
+            <label for="tone">Video style</label>
+            <select id="tone"><option value="Truth mode: honest, direct, natural">Truth mode (honest review style)</option><option value="Fast-cut energetic affiliate pitch">Fast cuts / energetic</option><option value="Problem-solution storytelling">Problem-solution story</option><option value="Curiosity hook and product demo">Curiosity hook / demo</option><option value="Soft-sell and conversational">Soft sell / conversational</option></select>
+          </div>
+          <div class="field">
+            <label for="duration">Video length</label>
+            <select id="duration"><option value="15 seconds">15 seconds</option><option value="30 seconds" selected>30 seconds</option><option value="45 seconds">45 seconds</option><option value="60 seconds">60 seconds</option></select>
+          </div>
+          <div class="field">
+            <label for="cta">Call to action</label>
+            <select id="cta"><option value="Check the product in the Yellow Basket if interested">Yellow Basket CTA</option><option value="Follow for more honest product finds">Follow for more</option><option value="Save this video for later">Save this video</option><option value="Use a gentle no-pressure call to action">Soft CTA</option></select>
+          </div>
+        </div>
+        <button class="generate" id="generateButton" type="submit">✦ Generate affiliate script</button>
+        <div class="status" id="status"></div>
+      </form>
+      <section class="result" id="result" aria-live="polite">
+        <div class="result-head"><strong>Your AI-generated script</strong><button class="copy" id="copyButton" type="button">Copy result</button></div>
+        <div id="output"></div>
+      </section>
+      <p class="notice">AI output is a draft. Review every claim, product detail, music/visual rights, and platform rules before posting. This first version creates scripts only; it does not create or publish videos.</p>
+    </section>
+  </main>
+  <footer class="footer">© <span id="year"></span> M4RK1M · Crazy Bot AI Affiliate Studio</footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
